@@ -1913,8 +1913,8 @@ public:
         pre (first <= last)
         post (exclusive())
     {
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         erase(index, count);
         return begin() + index;
     }
@@ -1938,8 +1938,8 @@ public:
         pre (first <= last)
         post (exclusive())
     {
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         return replace(index, count, str.data(), str.data() + str.size());
     }
 
@@ -1954,8 +1954,8 @@ public:
                               const char_type* cstr, size_type count2)
         post (exclusive())
     {
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         return replace(index, count, cstr, cstr + count2);
     }
 
@@ -1974,8 +1974,8 @@ public:
         pre (first <= last)
         post (exclusive())
     {
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         return replace(index, count, count2, ch);
     }
 
@@ -2060,8 +2060,8 @@ public:
         pre (first <= last)
         post (exclusive())
     {
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         if constexpr (details::string_like_iter<Iter, char_type>) {
             const char_type* const data = std::to_address(iter);
             const auto length = std::ranges::distance(iter, sent);
@@ -2086,8 +2086,8 @@ public:
         post (exclusive())
     {
         const string_view_type view(il);
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         return replace(index, count, view.data(), view.data() + view.size());
     }
 
@@ -2123,8 +2123,8 @@ public:
         post (exclusive())
     {
         // Transfer iterators to index eagerly to avoid issues if r is the current object.
-        const size_type index = first - cbegin();
-        const size_type count = last - first;
+        const auto index = static_cast<size_type>(first - cbegin());
+        const auto count = static_cast<size_type>(last - first);
         return replace_with_range(index, count, std::forward<R>(r));
     }
 
